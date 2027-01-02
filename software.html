@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffcb1f">
+<title>Software support · Edgewise</title>
+<meta name="description" content="Write a protocol in Arduino IDE, VS Code or a terminal. Generate programs offline, check pin timing and export a Vivado project.">
+<link rel="stylesheet" href="style.css">
+<style>
+body {background:var(--sun)}
+#bar {position:sticky;justify-content:space-between;border-bottom:1px solid #2a0a3540}
+#bar nav a {display:inline}
+main {background:var(--plum);color:var(--paper)}
+section[id] {scroll-margin-top:3.25rem}
+.wrap {width:min(90%,76rem);margin:auto}
+.software-intro {background:var(--sun);color:var(--plum);padding:clamp(2.4rem,6vw,5.8rem) 0}
+.software-intro .wrap,.walk {display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center}
+.eyebrow, .source, .cap, button, code,pre {font:600 .84rem/1.6 var(--mono);letter-spacing:-.035em}
+.eyebrow {text-transform:uppercase;letter-spacing:.05em;margin:0 0 1rem}
+h1 {font-size:clamp(2.8rem,5.8vw,5.35rem);line-height:1.04;letter-spacing:-.085em}
+h2 {font-size:clamp(1.65rem,3.2vw,2.75rem);line-height:1.16}
+h3 {font-size:1.45rem;line-height:1.15;margin:0}
+p {max-width:58ch}
+.software-intro p:not(.eyebrow){font-size:clamp(1.1rem,1.65vw,1.35rem);max-width:37ch}
+.source {display:inline-flex;align-items:center;background:var(--plum);color:var(--sun);padding:.72rem 1rem;gap:1.5rem;text-decoration:none}
+.source:hover {color:white}
+figure {margin:0;background:var(--plum);color:var(--sun);min-width:0;padding:clamp(1rem,2.6vw,2rem)}
+figure svg {width:100%;height:auto;display:block}
+.cap {display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.cap b {color:var(--pink)}
+figcaption {padding-top:1rem;color:var(--haze);font-size:1rem;border-top:1px solid var(--plum3)}
+#tools, #generator {padding:clamp(2.6rem,5vw,4.7rem) 0}
+#tools .eyebrow {color:var(--pink)}
+#tools h2 {color:var(--sun)}
+.choices {margin:1.75rem 0;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--plum3)}
+button {border:0;background:transparent;color:var(--haze);padding:.75rem 1.1rem;cursor:pointer;font-size:.96rem}
+button:hover,button[aria-pressed=true] {background:var(--sun);color:var(--plum)}
+button:focus-visible {outline:3px solid var(--pink);outline-offset:3px}
+.walk {align-items:start;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);padding:.5rem 0 1.5rem}
+.walk + .walk {border-top:1px solid var(--plum3);padding-top:2rem}
+.walk a,#tools p a {color:var(--sun)}
+.walk p {color:var(--haze);margin:.7rem 0 1rem}
+pre {color:var(--paper);font-weight:400;background:var(--plum2);margin:0;padding:1.3rem;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--pink)}
+pre em {color:var(--pink);font-style:normal}
+pre strong {color:var(--sun)}
+#generator {background:var(--paper);color:var(--plum)}
+#generator .walk {grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);margin-top:1.6rem}
+#generator p {color:var(--plum)}
+#generator .walk a {color:inherit}
+#generator ol {margin:0;padding-left:1.3rem}
+li {margin-bottom:.8rem;padding-left:.4rem}
+li::marker {font:600 .85rem var(--mono)}
+table {border-collapse:collapse;width:100%;font-size:1rem}
+th,td {padding:.65rem;text-align:left;border-bottom:1px solid #2a0a3540}
+th {font-weight:700}
+tr.best {background:var(--sun)}
+#generator .note {font-size:1rem;margin:.8rem 0 0}
+footer.wrap {padding:1.55rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
+@media(max-width:53rem){
+ .software-intro .wrap,.walk,#generator .walk {grid-template-columns:1fr;gap:1.5rem}
+ #bar nav a:first-child {display:none}
+ #bar nav {font-size:1rem}
+ .software-intro h1 br {display:none}
+ .choices button {font-size:.85rem;padding:.65rem .7rem}
+ th,td {padding:.5rem .24rem;font-size:.88rem}
+}
+@media(max-width:32rem){
+ #bar nav a:last-child {display:none}
+ .cap,.source {font-size:.73rem}
+ pre {font-size:.76rem;padding:1rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to setup</a>
+<header id="bar">
+  <a class="name" href="index.html">Edgewise</a>
+  <nav aria-label="Software">
+    <a href="index.html#player">Player</a>
+    <a href="#tools">Tools</a>
+    <a href="#generator">Generator</a>
+    <a href="https://github.com/Siddhartha-1234/PIO_compiler/tree/d03a4fcbabebbfe43f7cefb8024dd3d85019af21">Source ↗</a>
+  </nav>
+</header>
+<main>
+<section class="software-intro">
+<div class="wrap">
+<div>
+<p class="eyebrow">Software support &nbsp; / &nbsp; shared60</p>
+<h1>Program <br>Edgewise</h1>
+<p>Write a protocol, check its signals and send it over SPI. The same chip can run your next protocol with a new program.</p>
+<a class="source" href="Edgewise.vsix" download>Download VS Code extension <span>↓</span></a>
+</div>
+<figure>
+<div class="cap"><span>PIN TRACE &nbsp; / &nbsp; RTL</span><b>0x55A &nbsp;→&nbsp; 0x55A</b></div>
+<svg viewBox="0 0 528 228" role="img" aria-label="RTL capture. The 12-bit sample 55A is read on the left and clocked out more slowly on the right.">
+<text x="0" y="37" font-family="Martian,monospace" font-size="13" fill="#fff6fb">SCK in</text><path d="M79 43H97.7V22H103.1V43H108.5V22H113.9V43H119.3V22H124.7V43H130.1V22H135.5V43H140.9V22H146.3V43H151.7V22H157.1V43H162.5V22H167.9V43H173.3V22H178.7V43H184.1V22H189.5V43H194.9V22H200.3V43H205.7V22H211.1V43H216.5V22H221.9V43H526" fill="none" stroke="#ffcb1f" stroke-width="2"/>
+<text x="0" y="80" font-family="Martian,monospace" font-size="13" fill="#fff6fb">MISO</text><path d="M79 65H90.9V86H104.6V65H115.4V86H126.2V65H137.0V86H147.8V65H158.6V86H169.4V65H191.0V86H201.8V65H212.6V86H233.1V65H526" fill="none" stroke="#ffcb1f" stroke-width="2"/>
+<text x="0" y="123" font-family="Martian,monospace" font-size="13" fill="#fff6fb">SCK out</text><path d="M79 129H258.3V108H269.1V129H279.9V108H290.7V129H301.5V108H312.3V129H323.1V108H333.9V129H344.7V108H355.5V129H366.3V108H377.1V129H387.9V108H398.7V129H409.5V108H420.3V129H431.1V108H441.9V129H452.7V108H463.5V129H474.3V108H485.1V129H495.9V108H506.7V129H526" fill="none" stroke="#ff5f8f" stroke-width="2"/>
+<text x="0" y="166" font-family="Martian,monospace" font-size="13" fill="#fff6fb">MOSI</text><path d="M79 172H269.1V151H290.7V172H312.3V151H333.9V172H355.5V151H377.1V172H398.7V151H441.9V172H463.5V151H485.1V172H526" fill="none" stroke="#ff5f8f" stroke-width="2"/>
+<path d="M89.4 14V181" stroke="#d9c9f2" opacity=".45" stroke-dasharray="3 3"/>
+<path d="M232.7 14V181" stroke="#d9c9f2" opacity=".45" stroke-dasharray="3 3"/>
+<path d="M517.5 14V181" stroke="#d9c9f2" opacity=".45" stroke-dasharray="3 3"/>
+<g fill="#d9c9f2" font-family="Martian,monospace" font-size="14"><text x="126" y="206">2 MHz</text><text x="356" y="206">1 MHz</text></g></svg>
+<figcaption>One 12-bit sample arrives at 2 MHz. The FIFO router passes it to a 1 MHz transmitter. The host stays idle during the transfer.</figcaption>
+</figure>
+</div>
+</section>
+<section id="tools">
+<div class="wrap">
+<p class="eyebrow">01 &nbsp; / &nbsp; Developer tools</p>
+<h2>Choose your environment</h2>
+<p>Keep your PDF or .v3 folder open. The VS Code extension includes the compiler. For other tools, download the <a href="PIO_compiler.zip" download>compiler ZIP</a> and use its extracted folder.</p>
+<div class="choices" role="group" aria-label="Choose an environment" hidden></div>
+<article class="walk" id="vscode" data-tool="VS Code">
+<div><h3>Start in the folder you already use</h3>
+<p><a href="Edgewise.vsix" download>Download Edgewise.vsix ↓</a> &nbsp; · &nbsp; Version 0.3.0</p>
+<ol>
+<li>On Windows, complete the Ubuntu steps shown here once. Linux users can start with the Ubuntu packages.</li>
+<li>In VS Code select <strong>Extensions → … → Install from VSIX</strong>. Choose the downloaded file.</li>
+<li>Press Ctrl+Shift+P and run <strong>Edgewise: Set Up Tools</strong>. Wait for Ready. Keep your project open.</li>
+<li>Right-click your PDF and choose <strong>Edgewise: Import Datasheet</strong>. Read the evidence in <code>Edgewise/&lt;name&gt;.pir</code>. A .v3 file can go straight to <strong>Compile Program</strong>.</li>
+</ol>
+<p>UM10204 is an I²C bus specification. The importer offers a controller example. You supply the device address, register sequence and FIFO words.</p>
+<p>For a Pico connected over USB, <a href="Edgewise_Pico_Starter.zip" download>download the Pico kit</a>. Its README covers firmware, wiring, port checks and loading a verified program.</p>
+</div>
+<div><pre><em>1 / Administrator PowerShell on a fresh Windows PC</em>
+wsl --install -d Ubuntu
+
+<em>2 / Finish Ubuntu account setup, then run in Ubuntu</em>
+sudo apt update
+sudo apt install -y git make g++ iverilog python3 python3-venv unzip gtkwave
+
+<em>3 / Command Palette after installing the VSIX</em>
+<strong>Edgewise: Set Up Tools</strong>
+Edgewise: Try Sample
+Choose Read only and review the SPI settings.
+Edgewise: Generate and Verify
+
+<em>Expected simulation result</em>
+<strong>00 55A FFF</strong>
+Edgewise/runs/&lt;id&gt;/selected.v3</pre>
+<p>Setup uses a separate Python 3.11–3.13 environment. System Python 3.14 can stay installed. This first simulation needs no board, Vivado or API key.</p>
+<p>Missing commands? Run <strong>Developer: Reload Window</strong>, then <strong>Edgewise: Check Setup</strong>. Read the details in Output → Edgewise.</p></div>
+</article>
+<article class="walk" id="terminal" data-tool="Terminal">
+<div><h3>Compile a UART-to-SPI bridge</h3>
+<p>Python builds the program and prints the SPI loader traffic. No board is needed. To compare implementations on the real Verilog, use Linux or Ubuntu WSL with Git, Make, Python 3, venv and Icarus Verilog.</p>
+<a href="https://github.com/Siddhartha-1234/PIO_compiler/blob/d03a4fcbabebbfe43f7cefb8024dd3d85019af21/docs/TERMINAL.md">Terminal setup and commands ↗</a></div>
+<pre><em># Python only</em>
+python3 -m v3c examples/uart_to_spi.v3 -o out
+python3 runtime/run_image.py out/uart_to_spi.image.json --dry-run
+
+<em># Optional RTL setup in Linux or WSL</em>
+bash bootstrap.sh
+<strong>./edgewise compare bridge</strong></pre>
+</article>
+<article class="walk" id="arduino" data-tool="Arduino IDE">
+<div><h3>Start the chip from a microcontroller</h3>
+<p>Build the kit with Python 3.11+. Extract <code>dist/Edgewise_Arduino.zip</code> to a permanent folder. A Frozen sketch contains the program already. For an editable protocol tab, install the hook for your board and restart Arduino IDE.</p>
+<p>Verify first. Upload replaces the MCU sketch. On each reset the MCU loads Edgewise over SPI. The FPGA must already run shared60.</p>
+<a href="https://github.com/Siddhartha-1234/PIO_compiler/blob/d03a4fcbabebbfe43f7cefb8024dd3d85019af21/docs/ARDUINO.md">Wiring, sketches and board support ↗</a></div>
+<pre><em># From the compiler repository</em>
+python -m arduino.kit
+
+<em># In the extracted EdgewiseArduino folder</em>
+python install.py
+python install.py esp32:esp32
+
+<em>Open in Arduino IDE</em>
+<strong>examples/EdgewiseLoopback/EdgewiseLoopback.ino</strong>
+
+<em>Edit the protocol in EdgewiseProtocol.h.
+Keep host logic in the .ino tab.</em></pre>
+</article>
+<article class="walk" id="vivado" data-tool="Vivado">
+<div><h3>Bring Edgewise into an FPGA design</h3>
+<p>After terminal setup, export a new project folder. In Vivado, change the Tcl console directory to that folder. The example targets a Basys 3 and checks the SPI loader. An existing SoC design can instead use the SPI module reference.</p>
+<p>Icarus checked the wrapper and loader. Project creation, XSim and timing still need an AMD toolchain run.</p>
+<a href="https://github.com/Siddhartha-1234/PIO_compiler/blob/d03a4fcbabebbfe43f7cefb8024dd3d85019af21/docs/TERMINAL.md#vivado">Vivado Tcl and C host guide ↗</a></div>
+<pre><em># Linux or WSL</em>
+./edgewise vivado examples/uart_to_spi.v3 -o build/MyProject
+
+<em># Vivado Tcl inside MyProject</em>
+source create.tcl
+<strong>edgewise::simulate</strong>
+
+<em># Alternative for an open block design</em>
+source edgewise.tcl
+edgewise::attach edgewise_0</pre>
+</article>
+</div>
+</section>
+<section id="generator">
+<div class="wrap">
+<p class="eyebrow">02 &nbsp; / &nbsp; Offline code generator</p>
+<h2>How does it choose the hardware?</h2>
+<p>For a supported interface, Edgewise reads timing clues from local text or a selectable PDF. You check its assumptions. A fixed set of rules generates programs without an AI model or API key.</p>
+<div class="walk">
+<div>
+<ol>
+<li><strong>Review the requirements.</strong> The editable PIR file records pins, timing, test words and source evidence. Resolve any ambiguous values.</li>
+<li><strong>Try the available hardware.</strong> The compiler checks PIO, hardware blocks and combinations of the two. It rejects resource conflicts.</li>
+<li><strong>Check the pins.</strong> A simulated device drives the RTL. A separate decoder checks the sampled signals against the reviewed words and timing.</li>
+<li><strong>Inspect the winner.</strong> Open selected.v3 and pins.vcd. A failed program can be tested with up to four small edits while keeping the expectations fixed.</li>
+</ol>
+<a href="https://github.com/Siddhartha-1234/PIO_compiler/blob/d03a4fcbabebbfe43f7cefb8024dd3d85019af21/docs/OFFLINE.md">Supported formats and repair demo ↗</a>
+</div>
+<div>
+<h3>The 12-bit forwarding test</h3>
+<p>The input and output need three shifters for an all-hardware implementation. Only two are available. The balanced choice uses SM0 to receive and one shifter to send.</p>
+<table>
+<thead><tr><th>Mapping</th><th>SM words</th><th>Timers</th><th>Shifters</th></tr></thead>
+<tbody>
+<tr class="best"><th>PIO receive</th><td>11</td><td>1</td><td>1</td></tr>
+<tr><th>PIO transmit</th><td>8</td><td>1</td><td>2</td></tr>
+<tr><th>PIO only</th><td>19</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+<p class="note">All three passed this RTL test. A new wire format outside the six supported profiles still requires a program and an independent test. <a href="https://github.com/Siddhartha-1234/PIO_compiler/blob/d03a4fcbabebbfe43f7cefb8024dd3d85019af21/docs/VERIFICATION.md">See test results ↗</a></p>
+</div>
+</div>
+<pre><em># After terminal setup, try the measurement above.</em>
+./edgewise import samples/adc.txt --forward-hz 1000000 -o adc.pir
+cat adc.pir
+<em># After checking the timing and pin plan</em>
+<strong>./edgewise generate adc.pir --approve</strong></pre>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="index.html">← Back to Edgewise</a><a href="https://github.com/Siddhartha-1234/PIO_compiler/blob/d03a4fcbabebbfe43f7cefb8024dd3d85019af21/docs/v3c.md">Instruction reference ↗</a></footer>
+<script>
+const choices = document.querySelector('.choices')
+const articles = [...document.querySelectorAll('[data-tool]')]
+const buttons = articles.map(item => {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.textContent = item.dataset.tool
+  button.setAttribute('aria-controls', item.id)
+  button.addEventListener('click', () => {
+    history.replaceState(null,'','#'+item.id)
+    selectTool(item.id)
+  })
+  choices.append(button)
+  return button
+})
+function selectTool(id) {
+  const index = Math.max(0,articles.findIndex(item => item.id === id))
+  articles.forEach((item,i) => {
+    item.hidden = i !== index
+    buttons[i].setAttribute('aria-pressed',String(i===index))
+  })
+}
+choices.hidden = false
+selectTool(location.hash.slice(1))
+addEventListener('hashchange',()=>{if (articles.some(a=>'#'+a.id===location.hash)) selectTool(location.hash.slice(1))})
+</script>
+</body>
+</html>
