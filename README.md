@@ -2,6 +2,8 @@
 
 Live: <https://siddhartha-1234.github.io/Edgewise/>. A static page: open `index.html`, no server and no build step. Nothing is loaded from other sites.
 
+**Software.** [Studio and developer tools](software.html) includes a local editor screenshot and links to the tagged [desktop preview](https://github.com/Siddhartha-1234/PIO_compiler/releases/tag/studio-v0.4.0). The Windows and Ubuntu installers are GitHub release assets. Keep the smaller VSIX, Pico kit and compiler ZIP beside this page. Check these local files with `sha256sum -c SHA256SUMS`. The [compiler website notes](https://github.com/Siddhartha-1234/PIO_compiler/blob/studio-v0.4.0/website/README.md) explain how to refresh the page.
+
 **The story.** Scrolling runs the clock of the chip. The name is built from the cells of the layout, each cell goes to its real place, and the camera follows one word of Ethernet from stop to stop.
 The flashes, signals, registers and the running instruction are the recording. Made up for the page: the colours, the camera, the way a cell travels, and the white line, which only shows the order of the stops.
 In the scene with the board, the browser compares the edges of both recordings itself. Each scroll position always gives the same picture.
